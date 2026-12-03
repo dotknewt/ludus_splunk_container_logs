@@ -14,7 +14,6 @@ Collect existing container logs for Splunk Platform HEC.
 roles:
   - name: dotknewt.ludus_splunk_container_logs
     src: https://github.com/dotknewt/ludus_splunk_container_logs
-    version: 2.0.0
 collections:
   - name: kubernetes.core
 ```
