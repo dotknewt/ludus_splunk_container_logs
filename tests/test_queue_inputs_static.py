@@ -162,24 +162,24 @@ class QueueInputsStatic(unittest.TestCase):
                        if task.get("name") == "Validate shared HEC transport and bounded queue inputs")
         assertion = wrapper["block"][0]["ansible.builtin.assert"]["that"]
         normalized = [" ".join(value.split()) for value in assertion]
-        self.assertIn("(splunk_container_logs_queue_size | splunk_container_queue_size) is integer", normalized)
-        self.assertIn("(splunk_container_logs_queue_max_disk_mib | splunk_container_queue_disk_mib) is integer", normalized)
+        self.assertIn("(ludus_splunk_container_logs_queue_size | splunk_container_queue_size) is integer", normalized)
+        self.assertIn("(ludus_splunk_container_logs_queue_max_disk_mib | splunk_container_queue_disk_mib) is integer", normalized)
         self.assertEqual(len(assertion), 23)
 
         docker = (ROLE / "templates" / "docker-otel.yaml.j2").read_text(encoding="utf-8")
         kube = (ROLE / "templates" / "kubernetes-values.yaml.j2").read_text(encoding="utf-8")
         expected = (
-            (docker, "max_size: {{ (splunk_container_logs_queue_max_disk_mib | splunk_container_queue_disk_mib) * 1048576 }}"),
-            (docker, "queue_size: {{ splunk_container_logs_queue_size | splunk_container_queue_size }}"),
-            (kube, "queueSize: {{ splunk_container_logs_queue_size | splunk_container_queue_size }}"),
-            (kube, "max_size: {{ (splunk_container_logs_queue_max_disk_mib | splunk_container_queue_disk_mib) * 1048576 }}"),
-            (kube, "queue_size: {{ splunk_container_logs_queue_size | splunk_container_queue_size }}"),
+            (docker, "max_size: {{ (ludus_splunk_container_logs_queue_max_disk_mib | splunk_container_queue_disk_mib) * 1048576 }}"),
+            (docker, "queue_size: {{ ludus_splunk_container_logs_queue_size | splunk_container_queue_size }}"),
+            (kube, "queueSize: {{ ludus_splunk_container_logs_queue_size | splunk_container_queue_size }}"),
+            (kube, "max_size: {{ (ludus_splunk_container_logs_queue_max_disk_mib | splunk_container_queue_disk_mib) * 1048576 }}"),
+            (kube, "queue_size: {{ ludus_splunk_container_logs_queue_size | splunk_container_queue_size }}"),
         )
         for source, snippet in expected:
             self.assertIn(snippet, source)
         self.assertEqual(sum(source.count(snippet) for source, snippet in expected), 5)
-        self.assertNotIn("splunk_container_logs_queue_size | int", docker + kube)
-        self.assertNotIn("max_size: {{ splunk_container_logs_queue_max_disk_mib *", docker + kube)
+        self.assertNotIn("ludus_splunk_container_logs_queue_size | int", docker + kube)
+        self.assertNotIn("max_size: {{ ludus_splunk_container_logs_queue_max_disk_mib *", docker + kube)
 
 
 if __name__ == "__main__":

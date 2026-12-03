@@ -6,7 +6,7 @@ import unittest
 
 
 ROLE = Path(__file__).resolve().parents[1]
-HELM_PLUGIN = ROLE / "action_plugins" / "splunk_container_logs_helm_diagnostics.py"
+HELM_PLUGIN = ROLE / "action_plugins" / "ludus_splunk_container_logs_helm_diagnostics.py"
 TASK_SOURCES = (
     ROLE / "tasks" / "preflight.yml",
     ROLE / "tasks" / "kubernetes" / "input.yml",

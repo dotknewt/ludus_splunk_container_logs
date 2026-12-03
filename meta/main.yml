@@ -1,6 +1,6 @@
 ---
 galaxy_info:
-  role_name: splunk_container_logs
+  role_name: ludus_splunk_container_logs
   author: dotknewt
   description: Collect existing container logs for Splunk Platform HEC.
   license: AGPL-3.0-or-later

@@ -9,15 +9,15 @@ import yaml
 
 ROLE = Path(__file__).parents[1]
 HELM_TASKS = ROLE / "tasks" / "kubernetes" / "helm.yml"
-PLUGIN = ROLE / "action_plugins" / "splunk_container_logs_helm_diagnostics.py"
+PLUGIN = ROLE / "action_plugins" / "ludus_splunk_container_logs_helm_diagnostics.py"
 
 HELM_ARGUMENTS = {
-    "kubeconfig": "{{ splunk_container_logs_kubeconfig }}",
-    "context": "{{ splunk_container_logs_kube_context }}",
-    "name": "{{ splunk_container_logs_k8s_release }}",
-    "release_namespace": "{{ splunk_container_logs_k8s_namespace }}",
-    "chart_ref": "{{ splunk_container_logs_k8s_workspace.path }}/{{ splunk_container_logs_k8s_chart_filename }}",
-    "values_files": ["{{ splunk_container_logs_k8s_workspace.path }}/values.yaml"],
+    "kubeconfig": "{{ ludus_splunk_container_logs_kubeconfig }}",
+    "context": "{{ ludus_splunk_container_logs_kube_context }}",
+    "name": "{{ ludus_splunk_container_logs_k8s_release }}",
+    "release_namespace": "{{ ludus_splunk_container_logs_k8s_namespace }}",
+    "chart_ref": "{{ ludus_splunk_container_logs_k8s_workspace.path }}/{{ ludus_splunk_container_logs_k8s_chart_filename }}",
+    "values_files": ["{{ ludus_splunk_container_logs_k8s_workspace.path }}/values.yaml"],
     "state": "present",
     "create_namespace": False,
     "dependency_update": False,
@@ -87,13 +87,13 @@ class HelmDiagnosticsStatic(unittest.TestCase):
         nested = rescue[0]
         self.assertEqual(list(nested), ["name", "block", "rescue", "always"])
         action = nested["block"][0]
-        self.assertEqual(action.get("action"), "splunk_container_logs_helm_diagnostics")
+        self.assertEqual(action.get("action"), "ludus_splunk_container_logs_helm_diagnostics")
         self.assertEqual(action.get("args", {}), {})
-        self.assertEqual(action.get("register"), "splunk_container_logs_helm_diagnostics_result")
+        self.assertEqual(action.get("register"), "ludus_splunk_container_logs_helm_diagnostics_result")
         self.assertIs(action.get("no_log"), True)
         report = nested["block"][1]
         self.assertEqual(module(report, "debug")["msg"],
-                         "{{ splunk_container_logs_helm_diagnostics_result.report }}")
+                         "{{ ludus_splunk_container_logs_helm_diagnostics_result.report }}")
         self.assertIs(report.get("no_log"), False)
         fallback = nested["rescue"][0]
         self.assertEqual(module(fallback, "debug").get("msg"),
@@ -109,10 +109,10 @@ class HelmDiagnosticsStatic(unittest.TestCase):
         self.assertEqual(outer["always"][0], {
             "name": "Remove the protected local chart workspace",
             "ansible.builtin.file": {
-                "path": "{{ splunk_container_logs_k8s_workspace.path | default('') }}",
+                "path": "{{ ludus_splunk_container_logs_k8s_workspace.path | default('') }}",
                 "state": "absent",
             },
-            "when": "splunk_container_logs_k8s_workspace.path | default('') | length > 0",
+            "when": "ludus_splunk_container_logs_k8s_workspace.path | default('') | length > 0",
             "check_mode": False,
             "no_log": True,
         })

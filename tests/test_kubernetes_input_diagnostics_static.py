@@ -9,36 +9,36 @@ import yaml
 
 ROLE = Path(__file__).parents[1]
 INPUT_TASKS = ROLE / "tasks" / "kubernetes" / "input.yml"
-PLUGIN = ROLE / "action_plugins" / "splunk_container_logs_input_diagnostics.py"
+PLUGIN = ROLE / "action_plugins" / "ludus_splunk_container_logs_input_diagnostics.py"
 
 KUBERNETES_ASSERTIONS = (
-    "splunk_container_logs_kubeconfig is string",
-    "splunk_container_logs_kubeconfig | length > 0",
-    "splunk_container_logs_kube_context is string",
-    "splunk_container_logs_kube_context | length > 0",
-    "splunk_container_logs_k8s_cluster_name is string",
-    "splunk_container_logs_k8s_cluster_name | length > 0",
-    "splunk_container_logs_k8s_namespace is match('^[a-z0-9]([-a-z0-9]*[a-z0-9])?$')",
-    "splunk_container_logs_k8s_release is match('^[a-z0-9]([-a-z0-9]*[a-z0-9])?$')",
-    "splunk_container_logs_k8s_existing_secret is string",
-    "splunk_container_logs_k8s_existing_secret | length == 0 or splunk_container_logs_k8s_existing_secret is match('^[a-z0-9]([-a-z0-9]*[a-z0-9])?$')",
-    "splunk_container_logs_k8s_existing_secret | length == 0 or splunk_container_logs_hec_token | length == 0",
-    "splunk_container_logs_k8s_existing_secret | length == 0 or splunk_container_logs_ca_file | length == 0",
-    "splunk_container_logs_k8s_node_selector is mapping",
-    "splunk_container_logs_k8s_node_selector | length > 0",
-    "splunk_container_logs_k8s_node_selector.get('kubernetes.io/os', 'linux') == 'linux'",
-    "splunk_container_logs_k8s_node_selector.get('kubernetes.io/arch', 'amd64') == 'amd64'",
-    "splunk_container_logs_k8s_tolerations is sequence",
-    "splunk_container_logs_k8s_tolerations is not string",
-    "splunk_container_logs_k8s_log_paths is sequence",
-    "splunk_container_logs_k8s_log_paths is not string",
-    "splunk_container_logs_k8s_log_paths | length > 0",
-    "splunk_container_logs_k8s_log_paths | unique | length == splunk_container_logs_k8s_log_paths | length",
-    "'/var/log/pods' in splunk_container_logs_k8s_log_paths",
-    "splunk_container_logs_k8s_log_paths | difference(['/var/log/pods', '/var/log/containers']) | length == 0",
-    "[splunk_container_logs_k8s_checkpoint_path, splunk_container_logs_k8s_queue_path] | splunk_k8s_persistent_paths_valid",
-    "splunk_container_logs_chart_url is string",
-    "splunk_container_logs_chart_url.startswith('https://')",
+    "ludus_splunk_container_logs_kubeconfig is string",
+    "ludus_splunk_container_logs_kubeconfig | length > 0",
+    "ludus_splunk_container_logs_kube_context is string",
+    "ludus_splunk_container_logs_kube_context | length > 0",
+    "ludus_splunk_container_logs_k8s_cluster_name is string",
+    "ludus_splunk_container_logs_k8s_cluster_name | length > 0",
+    "ludus_splunk_container_logs_k8s_namespace is match('^[a-z0-9]([-a-z0-9]*[a-z0-9])?$')",
+    "ludus_splunk_container_logs_k8s_release is match('^[a-z0-9]([-a-z0-9]*[a-z0-9])?$')",
+    "ludus_splunk_container_logs_k8s_existing_secret is string",
+    "ludus_splunk_container_logs_k8s_existing_secret | length == 0 or ludus_splunk_container_logs_k8s_existing_secret is match('^[a-z0-9]([-a-z0-9]*[a-z0-9])?$')",
+    "ludus_splunk_container_logs_k8s_existing_secret | length == 0 or ludus_splunk_container_logs_hec_token | length == 0",
+    "ludus_splunk_container_logs_k8s_existing_secret | length == 0 or ludus_splunk_container_logs_ca_file | length == 0",
+    "ludus_splunk_container_logs_k8s_node_selector is mapping",
+    "ludus_splunk_container_logs_k8s_node_selector | length > 0",
+    "ludus_splunk_container_logs_k8s_node_selector.get('kubernetes.io/os', 'linux') == 'linux'",
+    "ludus_splunk_container_logs_k8s_node_selector.get('kubernetes.io/arch', 'amd64') == 'amd64'",
+    "ludus_splunk_container_logs_k8s_tolerations is sequence",
+    "ludus_splunk_container_logs_k8s_tolerations is not string",
+    "ludus_splunk_container_logs_k8s_log_paths is sequence",
+    "ludus_splunk_container_logs_k8s_log_paths is not string",
+    "ludus_splunk_container_logs_k8s_log_paths | length > 0",
+    "ludus_splunk_container_logs_k8s_log_paths | unique | length == ludus_splunk_container_logs_k8s_log_paths | length",
+    "'/var/log/pods' in ludus_splunk_container_logs_k8s_log_paths",
+    "ludus_splunk_container_logs_k8s_log_paths | difference(['/var/log/pods', '/var/log/containers']) | length == 0",
+    "[ludus_splunk_container_logs_k8s_checkpoint_path, ludus_splunk_container_logs_k8s_queue_path] | splunk_k8s_persistent_paths_valid",
+    "ludus_splunk_container_logs_chart_url is string",
+    "ludus_splunk_container_logs_chart_url.startswith('https://')",
 )
 
 KUBERNETES_CONDITION_NAMES = (
@@ -54,13 +54,13 @@ KUBERNETES_CONDITION_NAMES = (
 )
 
 KUBERNETES_TYPE_VARIABLES = (
-    "splunk_container_logs_kubeconfig", "splunk_container_logs_kube_context",
-    "splunk_container_logs_k8s_cluster_name", "splunk_container_logs_k8s_namespace",
-    "splunk_container_logs_k8s_release", "splunk_container_logs_k8s_existing_secret",
-    "splunk_container_logs_hec_token", "splunk_container_logs_ca_file",
-    "splunk_container_logs_k8s_node_selector", "splunk_container_logs_k8s_tolerations",
-    "splunk_container_logs_k8s_log_paths", "splunk_container_logs_k8s_checkpoint_path",
-    "splunk_container_logs_k8s_queue_path", "splunk_container_logs_chart_url",
+    "ludus_splunk_container_logs_kubeconfig", "ludus_splunk_container_logs_kube_context",
+    "ludus_splunk_container_logs_k8s_cluster_name", "ludus_splunk_container_logs_k8s_namespace",
+    "ludus_splunk_container_logs_k8s_release", "ludus_splunk_container_logs_k8s_existing_secret",
+    "ludus_splunk_container_logs_hec_token", "ludus_splunk_container_logs_ca_file",
+    "ludus_splunk_container_logs_k8s_node_selector", "ludus_splunk_container_logs_k8s_tolerations",
+    "ludus_splunk_container_logs_k8s_log_paths", "ludus_splunk_container_logs_k8s_checkpoint_path",
+    "ludus_splunk_container_logs_k8s_queue_path", "ludus_splunk_container_logs_chart_url",
 )
 
 
@@ -77,8 +77,8 @@ class KubernetesInputDiagnosticsStatic(unittest.TestCase):
         preflight = yaml.safe_load((ROLE / "tasks" / "preflight.yml").read_text(encoding="utf-8"))
         mode_assertion = module(preflight[0], "assert")["that"]
         self.assertEqual(tuple(map(normalized, mode_assertion)), (
-            "splunk_container_logs_mode is string",
-            "splunk_container_logs_mode in ['docker', 'kubernetes']",
+            "ludus_splunk_container_logs_mode is string",
+            "ludus_splunk_container_logs_mode in ['docker', 'kubernetes']",
         ))
         tasks = yaml.safe_load(INPUT_TASKS.read_text(encoding="utf-8"))
         wrapper = next(task for task in tasks
@@ -101,13 +101,13 @@ class KubernetesInputDiagnosticsStatic(unittest.TestCase):
         diagnostic = rescue[0]
         self.assertEqual(list(diagnostic), ["name", "block", "rescue", "always"])
         action = diagnostic["block"][0]
-        self.assertEqual(action.get("action"), "splunk_container_logs_input_diagnostics")
+        self.assertEqual(action.get("action"), "ludus_splunk_container_logs_input_diagnostics")
         self.assertEqual(action.get("args"), {"contract": "kubernetes"})
-        self.assertEqual(action.get("register"), "splunk_container_logs_kubernetes_input_diagnostics_result")
+        self.assertEqual(action.get("register"), "ludus_splunk_container_logs_kubernetes_input_diagnostics_result")
         self.assertIs(action.get("no_log"), True)
         report = diagnostic["block"][1]
         self.assertEqual(module(report, "debug")["msg"],
-                         "{{ splunk_container_logs_kubernetes_input_diagnostics_result.report }}")
+                         "{{ ludus_splunk_container_logs_kubernetes_input_diagnostics_result.report }}")
         self.assertIs(report.get("no_log"), False)
         fallback = diagnostic["rescue"][0]
         self.assertEqual(module(fallback, "debug").get("msg"),
@@ -138,7 +138,7 @@ class KubernetesInputDiagnosticsStatic(unittest.TestCase):
         self.assertIn("all_vars=task_vars", source)
         self.assertIn("KUBERNETES_CONDITION_CATALOGUE", source)
         self.assertIn("KUBERNETES_TYPE_VARIABLES", source)
-        self.assertNotIn("splunk_container_logs_kubeconfig_data", source)
+        self.assertNotIn("ludus_splunk_container_logs_kubeconfig_data", source)
         self.assertNotIn("ansible_failed_result", source)
         self.assertNotIn("original_reached", source)
         self.assertNotIn("set_fact", source)

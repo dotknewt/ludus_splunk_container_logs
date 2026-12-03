@@ -15,25 +15,25 @@ REQUIRED = {
     "filter_plugins/kubernetes_contract.py",
 }
 DEFAULTS = {
-    "splunk_container_logs_owner_id": "ludus-container-logs",
-    "splunk_container_logs_hec_token": "",
-    "splunk_container_logs_tls_verify": True,
-    "splunk_container_logs_allow_insecure_http": False,
-    "splunk_container_logs_ca_file": "",
-    "splunk_container_logs_start_at": "end",
-    "splunk_container_logs_docker_include": [],
-    "splunk_container_logs_docker_exclude": [],
-    "splunk_container_logs_docker_state_dir": "/var/lib/splunk-container-logs",
-    "splunk_container_logs_collector_url": "https://github.com/signalfx/splunk-otel-collector/releases/download/v0.163.0/splunk-otel-collector_0.163.0_amd64.tar.gz",
-    "splunk_container_logs_kubeconfig": "", "splunk_container_logs_kube_context": "",
-    "splunk_container_logs_k8s_cluster_name": "", "splunk_container_logs_k8s_namespace": "splunk-logs",
-    "splunk_container_logs_k8s_release": "splunk-container-logs", "splunk_container_logs_k8s_existing_secret": "",
-    "splunk_container_logs_k8s_node_selector": {}, "splunk_container_logs_k8s_tolerations": [],
-    "splunk_container_logs_k8s_log_paths": ["/var/log/pods"],
-    "splunk_container_logs_k8s_checkpoint_path": "/var/addon/splunk/otel_pos",
-    "splunk_container_logs_k8s_queue_path": "/var/addon/splunk/exporter_queue",
-    "splunk_container_logs_chart_url": "https://github.com/signalfx/splunk-otel-collector-chart/releases/download/splunk-otel-collector-0.163.0/splunk-otel-collector-0.163.0.tgz",
-    "splunk_container_logs_queue_size": 1000, "splunk_container_logs_queue_max_disk_mib": 512,
+    "ludus_splunk_container_logs_owner_id": "ludus-container-logs",
+    "ludus_splunk_container_logs_hec_token": "",
+    "ludus_splunk_container_logs_tls_verify": True,
+    "ludus_splunk_container_logs_allow_insecure_http": False,
+    "ludus_splunk_container_logs_ca_file": "",
+    "ludus_splunk_container_logs_start_at": "end",
+    "ludus_splunk_container_logs_docker_include": [],
+    "ludus_splunk_container_logs_docker_exclude": [],
+    "ludus_splunk_container_logs_docker_state_dir": "/var/lib/splunk-container-logs",
+    "ludus_splunk_container_logs_collector_url": "https://github.com/signalfx/splunk-otel-collector/releases/download/v0.163.0/splunk-otel-collector_0.163.0_amd64.tar.gz",
+    "ludus_splunk_container_logs_kubeconfig": "", "ludus_splunk_container_logs_kube_context": "",
+    "ludus_splunk_container_logs_k8s_cluster_name": "", "ludus_splunk_container_logs_k8s_namespace": "splunk-logs",
+    "ludus_splunk_container_logs_k8s_release": "splunk-container-logs", "ludus_splunk_container_logs_k8s_existing_secret": "",
+    "ludus_splunk_container_logs_k8s_node_selector": {}, "ludus_splunk_container_logs_k8s_tolerations": [],
+    "ludus_splunk_container_logs_k8s_log_paths": ["/var/log/pods"],
+    "ludus_splunk_container_logs_k8s_checkpoint_path": "/var/addon/splunk/otel_pos",
+    "ludus_splunk_container_logs_k8s_queue_path": "/var/addon/splunk/exporter_queue",
+    "ludus_splunk_container_logs_chart_url": "https://github.com/signalfx/splunk-otel-collector-chart/releases/download/splunk-otel-collector-0.163.0/splunk-otel-collector-0.163.0.tgz",
+    "ludus_splunk_container_logs_queue_size": 1000, "ludus_splunk_container_logs_queue_max_disk_mib": 512,
 }
 def logical_name(path):
     value = path.as_posix().rstrip("/")
@@ -102,14 +102,14 @@ class ContainerContractStatic(unittest.TestCase):
         options = spec["argument_specs"]["main"]["options"]
         self.assertEqual(
             [(name, name not in defaults, options[name]["required"] is True)
-             for name in ("splunk_container_logs_mode", "splunk_container_logs_hec_endpoint",
-                          "splunk_container_logs_hec_index")],
-            [("splunk_container_logs_mode", True, True),
-             ("splunk_container_logs_hec_endpoint", True, True),
-             ("splunk_container_logs_hec_index", True, True)],
+             for name in ("ludus_splunk_container_logs_mode", "ludus_splunk_container_logs_hec_endpoint",
+                          "ludus_splunk_container_logs_hec_index")],
+            [("ludus_splunk_container_logs_mode", True, True),
+             ("ludus_splunk_container_logs_hec_endpoint", True, True),
+             ("ludus_splunk_container_logs_hec_index", True, True)],
         )
     def test_internal_manifest_freezes_script_free_collector_identity(self):
-        manifest = ARTIFACTS.yaml(self, "vars/artifacts.yml", dict)["splunk_container_logs_artifacts"]
+        manifest = ARTIFACTS.yaml(self, "vars/artifacts.yml", dict)["ludus_splunk_container_logs_artifacts"]
         collector = manifest["collector"]
         self.assertEqual(collector["version"], "0.163.0")
         self.assertEqual(collector["artifact_type"], "script-free release tar archive")
@@ -123,7 +123,7 @@ class ContainerContractStatic(unittest.TestCase):
         self.assertEqual(manifest["queue"]["size"], 1000)
         self.assertEqual(manifest["queue"]["max_disk_mib"], 512)
     def test_internal_manifest_freezes_reviewed_chart_and_linux_amd64_image(self):
-        manifest = ARTIFACTS.yaml(self, "vars/artifacts.yml", dict)["splunk_container_logs_artifacts"]
+        manifest = ARTIFACTS.yaml(self, "vars/artifacts.yml", dict)["ludus_splunk_container_logs_artifacts"]
         chart, image = manifest["chart"], manifest["chart"]["images"]["collector"]
         self.assertEqual(chart["version"], "0.163.0")
         self.assertEqual(chart["sha256"], "sha256:8f7a64a2c10583932c82dcb2f761c2daef748d4b29fb7440092df144a4b0f9d9")
@@ -132,7 +132,7 @@ class ContainerContractStatic(unittest.TestCase):
         self.assertIn("mirror whose bytes match", manifest["v1_input_policy"]["chart_release"])
     def test_metadata_is_owned(self):
         meta = ARTIFACTS.yaml(self, "meta/main.yml", dict)
-        self.assertEqual(meta.get("galaxy_info", {}).get("role_name"), "splunk_container_logs")
+        self.assertEqual(meta.get("galaxy_info", {}).get("role_name"), "ludus_splunk_container_logs")
         self.assertEqual(meta.get("galaxy_info", {}).get("author"), "dotknewt")
     def test_entrypoint_preflights_then_dispatches_exactly_one_selected_mode(self):
         tasks = ARTIFACTS.yaml(self, "tasks/main.yml", list)
@@ -146,18 +146,18 @@ class ContainerContractStatic(unittest.TestCase):
                       if module(task, "include_tasks") == "kubernetes.yml"]
         self.assertEqual((len(preflight), len(docker), len(kubernetes)), (1, 1, 1))
         self.assertLess(preflight[0], min(docker[0], kubernetes[0]))
-        self.assertIn("splunk_container_logs_mode == 'docker'", str(tasks[docker[0]].get("when")))
-        self.assertIn("splunk_container_logs_mode == 'kubernetes'", str(tasks[kubernetes[0]].get("when")))
+        self.assertIn("ludus_splunk_container_logs_mode == 'docker'", str(tasks[docker[0]].get("when")))
+        self.assertIn("ludus_splunk_container_logs_mode == 'kubernetes'", str(tasks[kubernetes[0]].get("when")))
         mode_tasks = ARTIFACTS.yaml(self, "tasks/kubernetes.yml", list)
         expected_includes = [name.removeprefix("tasks/") for name in KUBERNETES_TASK_FILES]
         self.assertEqual([module(task, "include_tasks") for task in mode_tasks],
                          expected_includes)
     def test_preflight_requires_one_supported_mode_and_explicit_transport(self):
         text = task_text(ARTIFACTS.yaml(self, "tasks/preflight.yml", list))
-        for token in ("splunk_container_logs_mode is string", "docker", "kubernetes", "splunk_container_logs_hec_endpoint",
-                      "splunk_container_logs_hec_index", "splunk_container_logs_hec_token",
-                      "splunk_container_logs_allow_insecure_http", "splunk_container_logs_tls_verify",
-                      "splunk_container_logs_ca_file", "splunk_container_logs_start_at"):
+        for token in ("ludus_splunk_container_logs_mode is string", "docker", "kubernetes", "ludus_splunk_container_logs_hec_endpoint",
+                      "ludus_splunk_container_logs_hec_index", "ludus_splunk_container_logs_hec_token",
+                      "ludus_splunk_container_logs_allow_insecure_http", "ludus_splunk_container_logs_tls_verify",
+                      "ludus_splunk_container_logs_ca_file", "ludus_splunk_container_logs_start_at"):
             self.assertIn(token, text)
         self.assertRegex(text, r"https://|startswith\('https://'")
         self.assertRegex(text, r"http://|startswith\('http://'")
@@ -185,19 +185,19 @@ class ContainerContractStatic(unittest.TestCase):
             exposed = [task.get("name", "unnamed") for task in tasks
                        if is_module_task(task)
                        and any(token in task_text(task) for token in
-                               ("splunk_container_logs_hec_token",
-                                "splunk_container_logs_k8s_token_b64",
-                                "splunk_container_logs_k8s_ca_b64"))
+                               ("ludus_splunk_container_logs_hec_token",
+                                "ludus_splunk_container_logs_k8s_token_b64",
+                                "ludus_splunk_container_logs_k8s_ca_b64"))
                        and task.get("no_log") is not True]
             self.assertFalse(exposed, f"token-bearing tasks without no_log: {exposed}")
     def test_kubernetes_defaults_and_preflight_are_explicit_and_fail_closed(self):
         defaults = ARTIFACTS.yaml(self, "defaults/main.yml", dict)
-        self.assertIn("splunk_container_logs_k8s_log_paths", defaults,
+        self.assertIn("ludus_splunk_container_logs_k8s_log_paths", defaults,
                       "missing Kubernetes log-path default")
-        self.assertEqual(defaults["splunk_container_logs_k8s_log_paths"], ["/var/log/pods"])
+        self.assertEqual(defaults["ludus_splunk_container_logs_k8s_log_paths"], ["/var/log/pods"])
         text = task_text(kubernetes_tasks(self))
         for token in ("kubeconfig", "kube_context", "k8s_cluster_name", "k8s_node_selector",
-                      "k8s_existing_secret", "splunk_container_logs_hec_token", "exclusive",
+                      "k8s_existing_secret", "ludus_splunk_container_logs_hec_token", "exclusive",
                       "kubernetes.core.k8s_info", "kubernetes.core.helm_info", "pending", "failed",
                       "owner_id", "managed", "context", "namespace"):
             self.assertIn(token, text, f"missing Kubernetes preflight contract {token}")
@@ -234,25 +234,25 @@ class ContainerContractStatic(unittest.TestCase):
         self.assertNotIn("hostPort:", source)
     def test_kubernetes_values_preserve_readonly_logs_and_both_persistence_overrides(self):
         source = ARTIFACTS.read(self, "templates/kubernetes-values.yaml.j2")
-        for token in ("splunk_container_logs_k8s_log_paths", "readOnly: true",
-                      "splunk_container_logs_k8s_checkpoint_path", "splunk_container_logs_k8s_queue_path",
+        for token in ("ludus_splunk_container_logs_k8s_log_paths", "readOnly: true",
+                      "ludus_splunk_container_logs_k8s_checkpoint_path", "ludus_splunk_container_logs_k8s_queue_path",
                       "persistentQueue:", "storagePath:", "file_storage/persistent_queue:",
                       "splunk_hec/platform_logs:", "storage: file_storage/persistent_queue",
                       "max_size:", "fsync: true", "block_on_overflow: true", "receivers: [file_log]"):
             self.assertIn(token, source)
     def test_kubernetes_secret_mapping_and_transport_are_chart_native(self):
         source = ARTIFACTS.read(self, "templates/kubernetes-values.yaml.j2")
-        for token in ("secret:", "create: false", "splunk_container_logs_k8s_secret_name",
+        for token in ("secret:", "create: false", "ludus_splunk_container_logs_k8s_secret_name",
                       "splunkPlatform:", "caFile:", "insecureSkipVerify:"):
             self.assertIn(token, source)
         tasks = list(walk_tasks(kubernetes_tasks(self)))
         producers = [task for task in tasks if isinstance(module(task, "set_fact"), dict)
-                     and "splunk_container_logs_k8s_secret_name" in module(task, "set_fact")]
+                     and "ludus_splunk_container_logs_k8s_secret_name" in module(task, "set_fact")]
         self.assertEqual(len(producers), 1)
-        for token in ("splunk_container_logs_k8s_existing_secret",
-                      "splunk_container_logs_k8s_release", "-hec"):
+        for token in ("ludus_splunk_container_logs_k8s_existing_secret",
+                      "ludus_splunk_container_logs_k8s_release", "-hec"):
             self.assertIn(token, task_text(producers[0]))
-        self.assertIn("clusterName: {{ splunk_container_logs_k8s_cluster_name", source)
+        self.assertIn("clusterName: {{ ludus_splunk_container_logs_k8s_cluster_name", source)
     def test_selector_grammar_and_linux_amd64_are_enforced_before_cluster_state(self):
         helper = load_kubernetes_helper(self)
         valid = (("example.com/pool", "workers_1"), ("kubernetes.io/os", "linux"))
@@ -287,7 +287,7 @@ class ContainerContractStatic(unittest.TestCase):
                       ["/var/addon/splunk/state", "/var/addon/splunk/queue[0]"]):
             self.assertFalse(helper.kubernetes_persistent_paths_valid(paths))
         input_source = ARTIFACTS.read(self, "tasks/kubernetes/input.yml")
-        self.assertIn("'/var/log/pods' in splunk_container_logs_k8s_log_paths", input_source)
+        self.assertIn("'/var/log/pods' in ludus_splunk_container_logs_k8s_log_paths", input_source)
         self.assertIn("splunk_k8s_persistent_paths_valid", input_source)
         values = ARTIFACTS.read(self, "templates/kubernetes-values.yaml.j2")
         state = ARTIFACTS.read(self, "tasks/kubernetes/cluster-state.yml")
@@ -310,14 +310,14 @@ class ContainerContractStatic(unittest.TestCase):
         self.assertFalse(disjoint(["/var/log/pods"], []))
         state = ARTIFACTS.read(self, "tasks/kubernetes/cluster-state.yml")
         self.assertIn("splunk_k8s_host_paths_disjoint", state)
-        self.assertNotIn("intersect(splunk_container_logs_k8s_log_paths)", state)
+        self.assertNotIn("intersect(ludus_splunk_container_logs_k8s_log_paths)", state)
     def test_cluster_discovery_and_consumers_are_redacted(self):
         tasks = list(walk_tasks(ARTIFACTS.yaml(self, "tasks/kubernetes/cluster-state.yml", list)))
         discovery = [task for task in tasks if "kubernetes.core.k8s_cluster_info" in task]
         self.assertEqual(len(discovery), 1)
         self.assertIs(discovery[0].get("no_log"), True)
         consumers = [task for task in tasks if is_module_task(task)
-                     and "splunk_container_logs_cluster_info" in task_text(task)]
+                     and "ludus_splunk_container_logs_cluster_info" in task_text(task)]
         self.assertTrue(consumers)
         self.assertTrue(all(task.get("no_log") is True for task in consumers))
     def test_check_mode_rejects_absent_namespace_or_release(self):
@@ -339,8 +339,8 @@ class ContainerContractStatic(unittest.TestCase):
             helper.kubernetes_credential_contract("not base64!")
         source = ARTIFACTS.read(self, "templates/kubernetes-values.yaml.j2")
         self.assertIn("ludus.splunk/credential-digest", source)
-        self.assertIn("splunk_container_logs_k8s_credential_digest", source)
-        self.assertNotIn("splunk_container_logs_hec_token", source)
+        self.assertIn("ludus_splunk_container_logs_k8s_credential_digest", source)
+        self.assertNotIn("ludus_splunk_container_logs_hec_token", source)
     def test_runtime_pins_and_cluster_identity_come_from_manifest(self):
         source = ARTIFACTS.read(self, "templates/kubernetes-values.yaml.j2")
         tasks = task_text(kubernetes_tasks(self))
@@ -356,7 +356,7 @@ class ContainerContractStatic(unittest.TestCase):
     def test_kubernetes_chart_and_values_lifecycle_is_protected_and_check_safe(self):
         tasks = list(walk_tasks(kubernetes_tasks(self)))
         text = task_text(tasks)
-        for token in ("splunk_container_logs_chart_url", "chart.sha256", "validate_certs", "0600",
+        for token in ("ludus_splunk_container_logs_chart_url", "chart.sha256", "validate_certs", "0600",
                       "HELM_DIFF_THREE_WAY_MERGE", "kubernetes.core.helm", "wait", "timeout",
                       "force: false", "replace: false", "always"):
             self.assertIn(token, text)
@@ -375,7 +375,7 @@ class ContainerContractStatic(unittest.TestCase):
         text = task_text(tasks)
         self.assertIn("selected_entry", text)
         self.assertIn("sha256", text)
-        self.assertIn("splunk_container_logs_collector_url", text)
+        self.assertIn("ludus_splunk_container_logs_collector_url", text)
         self.assertNotIn("--strip-components", text)
         for name in ("apt", "package", "dnf", "yum", "script", "shell"):
             self.assertFalse(any(module(task, name) is not None for task in tasks), name)
@@ -391,18 +391,18 @@ class ContainerContractStatic(unittest.TestCase):
             self.assertNotIn(forbidden, source)
     def test_template_wires_transport_offsets_and_bounded_queue(self):
         source = ARTIFACTS.read(self, "templates/docker-otel.yaml.j2")
-        for token in ("splunk_container_logs_hec_endpoint", "splunk_container_logs_hec_index",
-                      "splunk_container_logs_hec_token", "splunk_container_logs_tls_verify",
-                      "splunk_container_logs_ca_file", "splunk_container_logs_start_at",
+        for token in ("ludus_splunk_container_logs_hec_endpoint", "ludus_splunk_container_logs_hec_index",
+                      "ludus_splunk_container_logs_hec_token", "ludus_splunk_container_logs_tls_verify",
+                      "ludus_splunk_container_logs_ca_file", "ludus_splunk_container_logs_start_at",
                       "file_storage/checkpoints", "file_storage/exporter_queue", "storage:",
-                      "sending_queue", "splunk_container_logs_queue_size",
-                      "splunk_container_logs_queue_max_disk_mib", "block_on_overflow", "retry_on_failure"):
+                      "sending_queue", "ludus_splunk_container_logs_queue_size",
+                      "ludus_splunk_container_logs_queue_max_disk_mib", "block_on_overflow", "retry_on_failure"):
             self.assertIn(token, source)
     def test_systemd_unit_sandboxes_and_mounts_sources_read_only(self):
         source = ARTIFACTS.read(self, "templates/splunk-container-logs.service.j2")
         for token in ("ProtectSystem=strict", "NoNewPrivileges=true", "PrivateTmp=true",
-                      "ReadOnlyPaths=", "splunk_container_logs_resolved_includes", "ReadWritePaths=",
-                      "splunk_container_logs_docker_state_dir", "collector.yaml"):
+                      "ReadOnlyPaths=", "ludus_splunk_container_logs_resolved_includes", "ReadWritePaths=",
+                      "ludus_splunk_container_logs_docker_state_dir", "collector.yaml"):
             self.assertIn(token, source)
         self.assertNotIn("docker.sock", source)
     def test_candidate_validation_precedes_active_config_and_restart(self):
@@ -415,12 +415,12 @@ class ContainerContractStatic(unittest.TestCase):
                            and "collector.yaml" in task_text(task) and module(task, "copy") is not None)
         self.assertLess(candidate, validation)
         self.assertLess(validation, replacement)
-        self.assertIn("splunk_container_logs_restart", str(tasks[replacement].get("notify", "")))
+        self.assertIn("ludus_splunk_container_logs_restart", str(tasks[replacement].get("notify", "")))
         self.assertNotEqual(tasks[validation].get("failed_when"), False)
     def test_handler_restarts_only_owned_service(self):
         handlers = ARTIFACTS.yaml(self, "handlers/main.yml", list)
         owned = [task for task in handlers
-                 if "splunk_container_logs_restart" in str(task.get("listen", ""))]
+                 if "ludus_splunk_container_logs_restart" in str(task.get("listen", ""))]
         self.assertEqual(len(owned), 1)
         service = module(owned[0], "systemd_service") or module(owned[0], "systemd")
         self.assertEqual(service.get("name"), "splunk-container-logs")

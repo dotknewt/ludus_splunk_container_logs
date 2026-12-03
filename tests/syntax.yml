@@ -7,12 +7,12 @@
       ansible.builtin.fail:
         msg: This fixture is for --syntax-check only; do not run it normally.
   roles:
-    - role: dotknewt.splunk_container_logs
+    - role: dotknewt.ludus_splunk_container_logs
   vars:
-    splunk_container_logs_mode: docker
-    splunk_container_logs_hec_endpoint: https://splunk.example.test:8088/services/collector/event
-    splunk_container_logs_hec_index: container_logs
-    splunk_container_logs_hec_token: syntax-only-token
-    splunk_container_logs_docker_logging_driver: json-file
-    splunk_container_logs_docker_include:
+    ludus_splunk_container_logs_mode: docker
+    ludus_splunk_container_logs_hec_endpoint: https://splunk.example.test:8088/services/collector/event
+    ludus_splunk_container_logs_hec_index: container_logs
+    ludus_splunk_container_logs_hec_token: syntax-only-token
+    ludus_splunk_container_logs_docker_logging_driver: json-file
+    ludus_splunk_container_logs_docker_include:
       - /var/lib/docker/containers/example/example-json.log

@@ -9,32 +9,32 @@ import yaml
 
 ROLE = Path(__file__).parents[1]
 PREFLIGHT = ROLE / "tasks" / "preflight.yml"
-PLUGIN = ROLE / "action_plugins" / "splunk_container_logs_input_diagnostics.py"
+PLUGIN = ROLE / "action_plugins" / "ludus_splunk_container_logs_input_diagnostics.py"
 
 ORIGINAL_ASSERTIONS = (
-    "splunk_container_logs_owner_id is string",
-    "splunk_container_logs_owner_id | length > 0",
-    "splunk_container_logs_owner_id is match('^[A-Za-z0-9][A-Za-z0-9._-]*$')",
-    "splunk_container_logs_hec_endpoint is string",
-    "splunk_container_logs_hec_endpoint | length > 0",
-    "splunk_container_logs_hec_endpoint | urlsplit('hostname') | length > 0",
-    "splunk_container_logs_hec_endpoint | urlsplit('path') == '/services/collector/event'",
-    "splunk_container_logs_hec_endpoint | urlsplit('query') | length == 0",
-    "splunk_container_logs_hec_endpoint | urlsplit('fragment') | length == 0",
-    "splunk_container_logs_hec_endpoint | urlsplit('username') is none",
-    "splunk_container_logs_hec_endpoint | urlsplit('password') is none",
-    "splunk_container_logs_hec_endpoint.startswith('https://') or (splunk_container_logs_hec_endpoint.startswith('http://') and splunk_container_logs_allow_insecure_http)",
-    "splunk_container_logs_hec_index is string",
-    "splunk_container_logs_hec_index | length > 0",
-    "splunk_container_logs_hec_token is string",
-    "splunk_container_logs_hec_token | length > 0 or (splunk_container_logs_mode == 'kubernetes' and splunk_container_logs_k8s_existing_secret | length > 0)",
-    "splunk_container_logs_tls_verify is boolean",
-    "splunk_container_logs_allow_insecure_http is boolean",
-    "splunk_container_logs_ca_file is string",
-    "splunk_container_logs_start_at in ['end', 'beginning']",
-    "(splunk_container_logs_queue_size | splunk_container_queue_size) is integer",
-    "(splunk_container_logs_queue_max_disk_mib | splunk_container_queue_disk_mib) is integer",
-    "splunk_container_logs_mode != 'docker' or (splunk_container_logs_collector_url is string and splunk_container_logs_collector_url.startswith('https://'))",
+    "ludus_splunk_container_logs_owner_id is string",
+    "ludus_splunk_container_logs_owner_id | length > 0",
+    "ludus_splunk_container_logs_owner_id is match('^[A-Za-z0-9][A-Za-z0-9._-]*$')",
+    "ludus_splunk_container_logs_hec_endpoint is string",
+    "ludus_splunk_container_logs_hec_endpoint | length > 0",
+    "ludus_splunk_container_logs_hec_endpoint | urlsplit('hostname') | length > 0",
+    "ludus_splunk_container_logs_hec_endpoint | urlsplit('path') == '/services/collector/event'",
+    "ludus_splunk_container_logs_hec_endpoint | urlsplit('query') | length == 0",
+    "ludus_splunk_container_logs_hec_endpoint | urlsplit('fragment') | length == 0",
+    "ludus_splunk_container_logs_hec_endpoint | urlsplit('username') is none",
+    "ludus_splunk_container_logs_hec_endpoint | urlsplit('password') is none",
+    "ludus_splunk_container_logs_hec_endpoint.startswith('https://') or (ludus_splunk_container_logs_hec_endpoint.startswith('http://') and ludus_splunk_container_logs_allow_insecure_http)",
+    "ludus_splunk_container_logs_hec_index is string",
+    "ludus_splunk_container_logs_hec_index | length > 0",
+    "ludus_splunk_container_logs_hec_token is string",
+    "ludus_splunk_container_logs_hec_token | length > 0 or (ludus_splunk_container_logs_mode == 'kubernetes' and ludus_splunk_container_logs_k8s_existing_secret | length > 0)",
+    "ludus_splunk_container_logs_tls_verify is boolean",
+    "ludus_splunk_container_logs_allow_insecure_http is boolean",
+    "ludus_splunk_container_logs_ca_file is string",
+    "ludus_splunk_container_logs_start_at in ['end', 'beginning']",
+    "(ludus_splunk_container_logs_queue_size | splunk_container_queue_size) is integer",
+    "(ludus_splunk_container_logs_queue_max_disk_mib | splunk_container_queue_disk_mib) is integer",
+    "ludus_splunk_container_logs_mode != 'docker' or (ludus_splunk_container_logs_collector_url is string and ludus_splunk_container_logs_collector_url.startswith('https://'))",
 )
 
 CONDITION_NAMES = (
@@ -49,13 +49,13 @@ CONDITION_NAMES = (
 )
 
 TYPE_VARIABLES = (
-    "splunk_container_logs_owner_id", "splunk_container_logs_hec_endpoint",
-    "splunk_container_logs_hec_index", "splunk_container_logs_hec_token",
-    "splunk_container_logs_mode", "splunk_container_logs_k8s_existing_secret",
-    "splunk_container_logs_tls_verify", "splunk_container_logs_allow_insecure_http",
-    "splunk_container_logs_ca_file", "splunk_container_logs_start_at",
-    "splunk_container_logs_queue_size", "splunk_container_logs_queue_max_disk_mib",
-    "splunk_container_logs_collector_url",
+    "ludus_splunk_container_logs_owner_id", "ludus_splunk_container_logs_hec_endpoint",
+    "ludus_splunk_container_logs_hec_index", "ludus_splunk_container_logs_hec_token",
+    "ludus_splunk_container_logs_mode", "ludus_splunk_container_logs_k8s_existing_secret",
+    "ludus_splunk_container_logs_tls_verify", "ludus_splunk_container_logs_allow_insecure_http",
+    "ludus_splunk_container_logs_ca_file", "ludus_splunk_container_logs_start_at",
+    "ludus_splunk_container_logs_queue_size", "ludus_splunk_container_logs_queue_max_disk_mib",
+    "ludus_splunk_container_logs_collector_url",
 )
 
 EXPECTED_TYPE_CODES = {
@@ -95,13 +95,13 @@ class InputDiagnosticsStatic(unittest.TestCase):
         nested = rescue[0]
         self.assertEqual(list(nested), ["name", "block", "rescue", "always"])
         action = nested["block"][0]
-        self.assertEqual(action.get("action"), "splunk_container_logs_input_diagnostics")
+        self.assertEqual(action.get("action"), "ludus_splunk_container_logs_input_diagnostics")
         self.assertEqual(action.get("args", {}), {})
         self.assertIs(action.get("no_log"), True)
-        self.assertEqual(action.get("register"), "splunk_container_logs_input_diagnostics_result")
+        self.assertEqual(action.get("register"), "ludus_splunk_container_logs_input_diagnostics_result")
         report = nested["block"][1]
         self.assertEqual(module(report, "debug")["msg"],
-                         "{{ splunk_container_logs_input_diagnostics_result.report }}")
+                         "{{ ludus_splunk_container_logs_input_diagnostics_result.report }}")
         self.assertIs(report.get("no_log"), False)
         nested_error = nested["rescue"][0]
         self.assertEqual(module(nested_error, "debug").get("msg"),

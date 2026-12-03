@@ -20,7 +20,7 @@ class KubernetesChartSchemaStatic(unittest.TestCase):
     def test_logs_only_values_omit_disabled_pipeline_entries(self):
         template = TEMPLATE.read_text(encoding="utf-8")
         artifacts = yaml.safe_load(ARTIFACTS.read_text(encoding="utf-8"))
-        required_values = artifacts["splunk_container_logs_artifacts"]["chart"][
+        required_values = artifacts["ludus_splunk_container_logs_artifacts"]["chart"][
             "required_logs_only_values"
         ]
 

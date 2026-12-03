@@ -28,13 +28,13 @@ RestrictSUIDSGID=true
 RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
 LockPersonality=true
 ReadOnlyPaths=/etc/splunk-container-logs/collector.yaml
-{% if splunk_container_logs_resolved_ca_file | length > 0 %}
-ReadOnlyPaths={{ splunk_container_logs_resolved_ca_file | to_json }}
+{% if ludus_splunk_container_logs_resolved_ca_file | length > 0 %}
+ReadOnlyPaths={{ ludus_splunk_container_logs_resolved_ca_file | to_json }}
 {% endif %}
-{% for path in splunk_container_logs_resolved_includes %}
+{% for path in ludus_splunk_container_logs_resolved_includes %}
 ReadOnlyPaths={{ path | dirname | to_json }}
 {% endfor %}
-ReadWritePaths={{ splunk_container_logs_docker_state_dir | to_json }}
+ReadWritePaths={{ ludus_splunk_container_logs_docker_state_dir | to_json }}
 
 [Install]
 WantedBy=multi-user.target

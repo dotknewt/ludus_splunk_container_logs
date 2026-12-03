@@ -2,7 +2,7 @@
 # Internal, immutable candidate set for the C1 acceptance gate. Caller-facing
 # defaults belong in defaults/main.yml (C3/C4), never in this high-precedence
 # role-vars file. Consume this set only after controller/reviewer/oracle approval.
-splunk_container_logs_artifacts:
+ludus_splunk_container_logs_artifacts:
   review_status: proposed_for_acceptance
   v1_input_policy:
     collector_release: >-

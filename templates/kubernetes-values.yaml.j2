@@ -1,22 +1,22 @@
 image:
   otelcol:
-    repository: {{ splunk_container_logs_artifacts.chart.required_logs_only_values.image.otelcol.repository | to_json }}
-    tag: {{ splunk_container_logs_artifacts.chart.required_logs_only_values.image.otelcol.tag | to_json }}
+    repository: {{ ludus_splunk_container_logs_artifacts.chart.required_logs_only_values.image.otelcol.repository | to_json }}
+    tag: {{ ludus_splunk_container_logs_artifacts.chart.required_logs_only_values.image.otelcol.tag | to_json }}
 
-clusterName: {{ splunk_container_logs_k8s_cluster_name | to_json }}
+clusterName: {{ ludus_splunk_container_logs_k8s_cluster_name | to_json }}
 
 featureGates:
   noDropLogsPipeline: false
 
 splunkPlatform:
-  endpoint: {{ splunk_container_logs_hec_endpoint | to_json }}
+  endpoint: {{ ludus_splunk_container_logs_hec_endpoint | to_json }}
   token: ""
-  index: {{ splunk_container_logs_hec_index | to_json }}
+  index: {{ ludus_splunk_container_logs_hec_index | to_json }}
   logsEnabled: true
   metricsEnabled: false
   tracesEnabled: false
-  insecureSkipVerify: {{ (not splunk_container_logs_tls_verify) | lower }}
-  caFile: {{ ('provided-by-splunk-platform-secret' if splunk_container_logs_k8s_use_custom_ca else '') | to_json }}
+  insecureSkipVerify: {{ (not ludus_splunk_container_logs_tls_verify) | lower }}
+  caFile: {{ ('provided-by-splunk-platform-secret' if ludus_splunk_container_logs_k8s_use_custom_ca else '') | to_json }}
   fsyncEnabled: true
   retryOnFailure:
     enabled: true
@@ -26,10 +26,10 @@ splunkPlatform:
   sendingQueue:
     enabled: true
     numConsumers: 10
-    queueSize: {{ splunk_container_logs_queue_size | splunk_container_queue_size }}
+    queueSize: {{ ludus_splunk_container_logs_queue_size | splunk_container_queue_size }}
     persistentQueue:
       enabled: true
-      storagePath: {{ splunk_container_logs_k8s_queue_path | to_json }}
+      storagePath: {{ ludus_splunk_container_logs_k8s_queue_path | to_json }}
 
 agent:
   enabled: true
@@ -40,10 +40,10 @@ agent:
   discovery:
     enabled: false
   podAnnotations:
-    ludus.splunk/owner-id: {{ splunk_container_logs_owner_id | to_json }}
-    ludus.splunk/cluster-name: {{ splunk_container_logs_k8s_cluster_name | to_json }}
-    ludus.splunk/log-paths: {{ splunk_container_logs_k8s_log_paths_identity | to_json }}
-    ludus.splunk/credential-digest: {{ splunk_container_logs_k8s_credential_digest | to_json }}
+    ludus.splunk/owner-id: {{ ludus_splunk_container_logs_owner_id | to_json }}
+    ludus.splunk/cluster-name: {{ ludus_splunk_container_logs_k8s_cluster_name | to_json }}
+    ludus.splunk/log-paths: {{ ludus_splunk_container_logs_k8s_log_paths_identity | to_json }}
+    ludus.splunk/credential-digest: {{ ludus_splunk_container_logs_k8s_credential_digest | to_json }}
   ports:
     otlp: null
     otlp-http: null
@@ -52,14 +52,14 @@ agent:
     jaeger-grpc: null
     opampforwarder: null
   extraVolumes:
-{% for path in splunk_container_logs_k8s_log_paths %}
+{% for path in ludus_splunk_container_logs_k8s_log_paths %}
     - name: ludus-container-logs-{{ loop.index0 }}
       hostPath:
         path: {{ path | to_json }}
         type: Directory
 {% endfor %}
   extraVolumeMounts:
-{% for path in splunk_container_logs_k8s_log_paths %}
+{% for path in ludus_splunk_container_logs_k8s_log_paths %}
     - name: ludus-container-logs-{{ loop.index0 }}
       mountPath: {{ path | to_json }}
       readOnly: true
@@ -67,19 +67,19 @@ agent:
   config:
     extensions:
       file_storage/persistent_queue:
-        directory: {{ (splunk_container_logs_k8s_queue_path ~ '/agent') | to_json }}
+        directory: {{ (ludus_splunk_container_logs_k8s_queue_path ~ '/agent') | to_json }}
         timeout: 0
-        max_size: {{ (splunk_container_logs_queue_max_disk_mib | splunk_container_queue_disk_mib) * 1048576 }}
+        max_size: {{ (ludus_splunk_container_logs_queue_max_disk_mib | splunk_container_queue_disk_mib) * 1048576 }}
         fsync: true
         compaction:
           on_rebound: true
           rebound_needed_threshold_mib: 200
           rebound_trigger_threshold_mib: 100
-          directory: {{ (splunk_container_logs_k8s_queue_path ~ '/agent') | to_json }}
+          directory: {{ (ludus_splunk_container_logs_k8s_queue_path ~ '/agent') | to_json }}
           cleanup_on_start: true
     receivers:
       file_log:
-        start_at: {{ splunk_container_logs_start_at }}
+        start_at: {{ ludus_splunk_container_logs_start_at }}
         retry_on_failure:
           enabled: true
           initial_interval: 1s
@@ -96,7 +96,7 @@ agent:
           enabled: true
           storage: file_storage/persistent_queue
           sizer: requests
-          queue_size: {{ splunk_container_logs_queue_size | splunk_container_queue_size }}
+          queue_size: {{ ludus_splunk_container_logs_queue_size | splunk_container_queue_size }}
           num_consumers: 10
           block_on_overflow: true
     service:
@@ -130,17 +130,17 @@ logsCollection:
     enabled: true
   journald:
     enabled: false
-  checkpointPath: {{ splunk_container_logs_k8s_checkpoint_path | to_json }}
+  checkpointPath: {{ ludus_splunk_container_logs_k8s_checkpoint_path | to_json }}
   extraFileLogs: {}
 
 secret:
   create: false
-  name: {{ splunk_container_logs_k8s_secret_name | to_json }}
+  name: {{ ludus_splunk_container_logs_k8s_secret_name | to_json }}
   validateSecret: false
   defaultMode: "0440"
 
 nodeSelector:
-{% for key, value in splunk_container_logs_k8s_node_selector | dictsort %}
+{% for key, value in ludus_splunk_container_logs_k8s_node_selector | dictsort %}
 {% if key not in ['kubernetes.io/arch', 'kubernetes.io/os'] %}
   {{ key | to_json }}: {{ value | to_json }}
 {% endif %}
@@ -148,4 +148,4 @@ nodeSelector:
   kubernetes.io/arch: amd64
   kubernetes.io/os: linux
 tolerations:
-{{ splunk_container_logs_k8s_tolerations | to_nice_yaml(indent=2) | indent(2, true) }}
+{{ ludus_splunk_container_logs_k8s_tolerations | to_nice_yaml(indent=2) | indent(2, true) }}
