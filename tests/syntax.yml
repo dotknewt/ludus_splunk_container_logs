@@ -7,7 +7,7 @@
       ansible.builtin.fail:
         msg: This fixture is for --syntax-check only; do not run it normally.
   roles:
-    - role: dotknewt.ludus_splunk_container_logs
+    - role: '{{ playbook_dir | dirname }}'
   vars:
     ludus_splunk_container_logs_mode: docker
     ludus_splunk_container_logs_hec_endpoint: https://splunk.example.test:8088/services/collector/event
